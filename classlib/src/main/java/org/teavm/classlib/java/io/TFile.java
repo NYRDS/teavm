@@ -644,4 +644,16 @@ public class TFile implements Serializable, Comparable<TFile> {
             return path.equals("/");
         }
     }
+
+    public long getUsableSpace() {
+        return Long.MAX_VALUE;
+    }
+
+    public long getFreeSpace() {
+        return Long.MAX_VALUE;
+    }
+
+    public long getTotalSpace() {
+        return Long.MAX_VALUE;
+    }
 }

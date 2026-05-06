@@ -1014,4 +1014,14 @@ public final class TClass<T> extends TObject implements TAnnotatedElement, TType
         name = name.substring(0, name.lastIndexOf('.') + 1);
         return TPackage.getPackage(name);
     }
+
+    @SuppressWarnings("unchecked")
+    public TClass<?>[] getClasses() {
+        return new TClass<?>[0];
+    }
+
+    @SuppressWarnings("unchecked")
+    public TClass<?>[] getDeclaredClasses() {
+        return new TClass<?>[0];
+    }
 }
