@@ -311,4 +311,8 @@ public final class TSystem extends TObject {
     public static String getenv(String name) {
         return null;
     }
+
+    public static void exit(int status) {
+        throw new UnsupportedOperationException("System.exit not supported in TeaVM");
+    }
 }

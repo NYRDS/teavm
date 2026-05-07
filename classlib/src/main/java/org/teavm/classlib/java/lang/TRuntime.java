@@ -116,4 +116,12 @@ public class TRuntime {
             return 0;
         }
     }
+
+    public TProcess exec(String command) {
+        throw new UnsupportedOperationException("Runtime.exec not supported in TeaVM");
+    }
+
+    public TProcess exec(String[] cmdarray) {
+        throw new UnsupportedOperationException("Runtime.exec not supported in TeaVM");
+    }
 }
