@@ -292,9 +292,21 @@ public class ClassGenerator implements Generator, Injector, DependencyPlugin {
 
         initClass(context, writer, method);
 
-        if (method.getResultType() != ValueType.VOID) {
+        if (method.getResultType() == ValueType.VOID) {
+            renderCall(writer, method);
+            writer.append(";").softNewLine();
+            writer.append("return null;").softNewLine();
+        } else {
             writer.append("return ");
+            // JVM Method.invoke boxes primitive results; without this the raw
+            // JS number reaches callers that expect an object (e.g. luaj)
+            boxIfNecessary(writer, method.getResultType(), () -> renderCall(writer, method));
+            writer.append(";").softNewLine();
         }
+        writer.outdent().append("}");
+    }
+
+    private void renderCall(SourceWriter writer, MethodReader method) {
         var receiverWritten = false;
         if (!method.hasModifier(ElementModifier.STATIC) && !method.hasModifier(ElementModifier.FINAL)
                 && method.getLevel() != AccessLevel.PRIVATE && !method.getName().equals("<init>")) {
@@ -318,17 +330,17 @@ public class ClassGenerator implements Generator, Injector, DependencyPlugin {
             int index = i;
             unboxIfNecessary(writer, method.parameterType(i), () -> writer.append("args[" + index + "]"));
         }
-        writer.append(");").softNewLine();
-
-        if (method.getResultType() == ValueType.VOID) {
-            writer.append("return null;").softNewLine();
-        }
-        writer.outdent().append("}");
+        writer.append(')');
     }
 
     private void initClass(GeneratorContext context, SourceWriter writer, MemberReader member) {
         var cls = context.getClassSource().get(member.getOwnerName());
-        if (member.hasModifier(ElementModifier.STATIC) && context.isDynamicInitializer(member.getOwnerName())
+        // constructors need the owner's <clinit> too: JVM runs it before any
+        // ctor body, and Constructor.newInstance must behave the same - without
+        // this, instances built via reflection see uninitialized statics
+        var needsClassInit = member.hasModifier(ElementModifier.STATIC)
+                || (member instanceof MethodReader && ((MethodReader) member).getName().equals("<init>"));
+        if (needsClassInit && context.isDynamicInitializer(member.getOwnerName())
                 && cls.getMethod(CLINIT) != null) {
             writer.appendClassInit(member.getOwnerName()).append("();").softNewLine();
         }

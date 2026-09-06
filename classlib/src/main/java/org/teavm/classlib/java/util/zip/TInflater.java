@@ -122,6 +122,10 @@ public class TInflater implements TAutoCloseable {
             case JZlib.Z_STREAM_END:
                 finished = true;
                 break;
+            case JZlib.Z_BUF_ERROR:
+                // no progress possible (e.g. input exhausted with buffered output);
+                // JVM Inflater returns 0 instead of throwing
+                break;
             default:
                 throw new TDataFormatException("Error occurred: " + errCode);
         }
