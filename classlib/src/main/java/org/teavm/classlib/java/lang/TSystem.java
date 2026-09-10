@@ -307,4 +307,12 @@ public final class TSystem extends TObject {
     public static void exit(int status) {
         throw new UnsupportedOperationException("System.exit not supported in TeaVM");
     }
+
+    public static void load(String filename) {
+        throw new UnsupportedOperationException("System.load not supported in TeaVM");
+    }
+
+    public static void loadLibrary(String libname) {
+        throw new UnsupportedOperationException("System.loadLibrary not supported in TeaVM");
+    }
 }
