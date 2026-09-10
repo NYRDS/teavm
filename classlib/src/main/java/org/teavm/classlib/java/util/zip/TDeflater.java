@@ -92,6 +92,10 @@ public class TDeflater implements TAutoCloseable {
             case JZlib.Z_STREAM_END:
                 finished = true;
                 break;
+            case JZlib.Z_BUF_ERROR:
+                // no progress possible (e.g. SYNC_FLUSH with all input consumed);
+                // JVM Deflater returns 0 instead of throwing
+                break;
             default:
                 throw new RuntimeException("Error: " + err);
         }
