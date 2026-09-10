@@ -248,7 +248,7 @@ public class ClassInfoGenerator implements Injector, Generator {
                 }
                 var ctor = cls.getMethod(new MethodDescriptor("<init>", void.class));
                 if (ctor != null && !ctor.hasModifier(ElementModifier.ABSTRACT)
-                        && ctor.getLevel() == AccessLevel.PUBLIC) {
+                        && ctor.getLevel() != AccessLevel.PRIVATE) {
                     if (!first) {
                         writer.append(",").ws();
                     }

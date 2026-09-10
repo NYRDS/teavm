@@ -237,6 +237,7 @@ public class ClassReflectionInfoGenerator implements Injector {
             var innerClasses = extractInnerClasses(cls);
             if (!reflection.getClassesWithReflectableFields().contains(className)
                     && !reflection.getClassesWithReflectableMethods().contains(className)
+                    && !reflection.getClassesFoundByName().contains(className)
                     && !classesWithReflectableTypeParameters.contains(className)
                     && innerClasses.isEmpty()) {
                 continue;
@@ -254,21 +255,17 @@ public class ClassReflectionInfoGenerator implements Injector {
                 needsComma = true;
             }
             var reflectableFields = resolveReflectableFields(cls);
-            if (!reflectableFields.isEmpty()) {
-                if (needsComma) {
-                    writer.append(',').softNewLine();
-                }
-                generateFields(context, cls, reflectableFields);
-                needsComma = true;
+            if (needsComma) {
+                writer.append(',').softNewLine();
             }
+            generateFields(context, cls, reflectableFields);
+            needsComma = true;
             var reflectableMethods = resolveReflectableMethods(cls);
-            if (!reflectableMethods.isEmpty()) {
-                if (needsComma) {
-                    writer.append(',').softNewLine();
-                }
-                generateMethods(context, cls, reflectableMethods);
-                needsComma = true;
+            if (needsComma) {
+                writer.append(',').softNewLine();
             }
+            generateMethods(context, cls, reflectableMethods);
+            needsComma = true;
             if (!innerClasses.isEmpty()) {
                 if (needsComma) {
                     writer.append(',').softNewLine();
@@ -282,7 +279,8 @@ public class ClassReflectionInfoGenerator implements Injector {
     }
 
     private List<FieldReader> resolveReflectableFields(ClassReader cls) {
-        if (!reflection.getClassesWithReflectableFields().contains(cls.getName())) {
+        if (!reflection.getClassesWithReflectableFields().contains(cls.getName())
+                && !reflection.getClassesFoundByName().contains(cls.getName())) {
             return Collections.emptyList();
         }
         var accessibleFields = reflection.getAccessibleFields(cls.getName());
@@ -299,7 +297,8 @@ public class ClassReflectionInfoGenerator implements Injector {
     }
 
     private List<MethodReader> resolveReflectableMethods(ClassReader cls) {
-        if (!reflection.getClassesWithReflectableMethods().contains(cls.getName())) {
+        if (!reflection.getClassesWithReflectableMethods().contains(cls.getName())
+                && !reflection.getClassesFoundByName().contains(cls.getName())) {
             return Collections.emptyList();
         }
         var accessibleMethods = reflection.getAccessibleMethods(cls.getName());
