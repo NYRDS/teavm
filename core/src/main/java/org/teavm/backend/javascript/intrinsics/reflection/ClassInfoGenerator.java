@@ -238,10 +238,12 @@ public class ClassInfoGenerator implements Injector, Generator {
             if (type instanceof ValueType.Object) {
                 var className = ((ValueType.Object) type).getClassName();
                 var cls = context.getClassSource().get(className);
-                if (cls == null) {
-                    // types such as interfaces can flow to Class.newInstance
-                    // without having a ClassHolder; they can't be instantiated
-                    // so they must not appear in the metadata
+                if (cls == null || cls.hasModifier(ElementModifier.ABSTRACT)
+                        || cls.hasModifier(ElementModifier.INTERFACE)) {
+                    // interfaces can flow here without a ClassHolder, and
+                    // abstract classes have no rendered constructor function;
+                    // neither can be instantiated so they must not appear
+                    // in the metadata
                     continue;
                 }
                 var ctor = cls.getMethod(new MethodDescriptor("<init>", void.class));
