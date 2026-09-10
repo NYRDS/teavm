@@ -516,6 +516,56 @@ public final class TCollections extends TObject {
         };
     }
 
+    public static <T> TSortedSet<T> unmodifiableSortedSet(final TSortedSet<? extends T> s) {
+        TObjects.requireNonNull(s);
+        return new TUnmodifiableSortedSet<>(s);
+    }
+
+    private static class TUnmodifiableSortedSet<E> extends TAbstractSet<E> implements TSortedSet<E> {
+        final TSortedSet<E> s;
+
+        @SuppressWarnings("unchecked")
+        TUnmodifiableSortedSet(TSortedSet<? extends E> s) {
+            this.s = (TSortedSet<E>) s;
+        }
+        @Override public TComparator<? super E> comparator() {
+            return s.comparator();
+        }
+        @Override public TSortedSet<E> subSet(E fromElement, E toElement) {
+            return unmodifiableSortedSet(s.subSet(fromElement, toElement));
+        }
+        @Override public TSortedSet<E> headSet(E toElement) {
+            return unmodifiableSortedSet(s.headSet(toElement));
+        }
+        @Override public TSortedSet<E> tailSet(E fromElement) {
+            return unmodifiableSortedSet(s.tailSet(fromElement));
+        }
+        @Override public E first() {
+            return s.first();
+        }
+        @Override public E last() {
+            return s.last();
+        }
+        @Override public TIterator<E> iterator() {
+            return unmodifiableIterator(s.iterator());
+        }
+        @Override public int size() {
+            return s.size();
+        }
+        @Override public boolean add(E e) {
+            throw new UnsupportedOperationException();
+        }
+        @Override public boolean remove(Object o) {
+            throw new UnsupportedOperationException();
+        }
+        @Override public boolean addAll(TCollection<? extends E> c) {
+            throw new UnsupportedOperationException();
+        }
+        @Override public void clear() {
+            throw new UnsupportedOperationException();
+        }
+    }
+
     public static <K, V> TMap<K, V> unmodifiableMap(final TMap<? extends K, ? extends V> m) {
         TObjects.requireNonNull(m);
         return new TAbstractMap<>() {
