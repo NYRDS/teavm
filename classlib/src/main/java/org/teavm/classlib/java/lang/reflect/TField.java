@@ -163,4 +163,28 @@ public class TField extends TAccessibleObject implements TMember {
         }
         return declaredAnnotations.clone();
     }
+
+    public int getInt(Object obj) throws TIllegalArgumentException, TIllegalAccessException {
+        Object value = get(obj);
+        if (value instanceof Number) {
+            return ((Number) value).intValue();
+        }
+        throw new TIllegalArgumentException("Not an int field");
+    }
+
+    public long getLong(Object obj) throws TIllegalArgumentException, TIllegalAccessException {
+        Object value = get(obj);
+        if (value instanceof Number) {
+            return ((Number) value).longValue();
+        }
+        throw new TIllegalArgumentException("Not a long field");
+    }
+
+    public void setInt(Object obj, int value) throws TIllegalArgumentException, TIllegalAccessException {
+        set(obj, value);
+    }
+
+    public void setLong(Object obj, long value) throws TIllegalArgumentException, TIllegalAccessException {
+        set(obj, value);
+    }
 }
