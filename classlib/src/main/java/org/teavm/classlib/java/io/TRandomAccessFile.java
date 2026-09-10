@@ -23,6 +23,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.UTFDataFormatException;
 import java.util.Objects;
+import org.teavm.classlib.java.nio.channels.TFileChannel;
 import org.teavm.classlib.java.lang.TIndexOutOfBoundsException;
 import org.teavm.classlib.java.lang.TNullPointerException;
 import org.teavm.runtime.fs.VirtualFile;
@@ -64,6 +65,10 @@ public class TRandomAccessFile implements DataInput, DataOutput, Closeable {
             throw new FileNotFoundException();
         }
         buff = new byte[16];
+    }
+
+    public TFileChannel getChannel() {
+        return new TFileChannel();
     }
 
     @Override
