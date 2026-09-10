@@ -184,6 +184,13 @@ public class ReflectionDependencyListener extends AbstractDependencyListener {
 
         reflectionContext = new ReflectionContextImpl(agent);
         this.agent = agent;
+        for (var supplier : reflectionSuppliers) {
+            for (var className : supplier.getClassesFoundByName(reflectionContext)) {
+                if (classesFoundByName.add(className)) {
+                    agent.linkClass(className);
+                }
+            }
+        }
         allClasses.addConsumer(type -> {
             if (type.getValueType() instanceof ValueType.Object) {
                 var className = ((ValueType.Object) type.getValueType()).getClassName();
@@ -234,6 +241,10 @@ public class ReflectionDependencyListener extends AbstractDependencyListener {
 
     public Set<String> getClassesWithReflectableFields() {
         return classesWithReflectableFields;
+    }
+
+    public Set<String> getClassesFoundByName() {
+        return classesFoundByName;
     }
 
     public Set<String> getClassesWithReflectableMethods() {

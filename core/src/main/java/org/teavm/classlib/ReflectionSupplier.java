@@ -33,6 +33,10 @@ public interface ReflectionSupplier {
         return false;
     }
 
+    default Collection<String> getClassesFoundByName(ReflectionContext context) {
+        return Collections.emptyList();
+    }
+
     default ProxyListener getProxyInterfaces(ReflectionContext context, ProxyInterfaceConsumer consumer) {
         return null;
     }
