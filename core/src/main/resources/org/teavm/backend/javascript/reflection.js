@@ -102,7 +102,9 @@ let $rt_callMethod = (method, instance, args) => {
         argsToPass.push(method.parameterTypes[i][$rt_meta].objectToValue(args.data[i]));
     }
     let caller = isStatic || isCalledDirectly ? method.caller : method.caller(instance);
-    let result = caller.apply(instance, argsToPass);
-    return method.returnType[$rt_meta].valueToObject(result);
+    let result = isStatic
+        ? caller.apply(null, argsToPass)
+        : caller.apply(instance, [instance].concat(argsToPass));
+    return method.returnType[$rt_meta].valueToObject(result === undefined ? null : result);
 }
 let $rt_proxyMethods = {};

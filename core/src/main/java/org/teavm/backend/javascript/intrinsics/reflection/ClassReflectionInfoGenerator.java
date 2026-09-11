@@ -135,7 +135,9 @@ public class ClassReflectionInfoGenerator implements Injector {
                 break;
             case "innerClassCount":
                 generateMetadata(context);
-                writeArrayLength(context, "innerClasses");
+                context.getWriter().append("((");
+                context.writeExpr(context.getArgument(0));
+                context.getWriter().append(".innerClasses) || []).length");
                 break;
             case "innerClass":
                 generateMetadata(context);
